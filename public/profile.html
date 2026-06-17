@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Aura Social</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Apply theme immediately to prevent flashing
+    (function() {
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      if (savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Top Navbar for Mobile -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="/index.html" class="logo-back-btn" title="Back">
+          <svg class="icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </a>
+        <span class="logo-text">Profile</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <!-- Mobile Theme Toggle -->
+        <button id="mobile-theme-toggle" class="theme-toggle-btn" title="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout Container -->
+  <div class="app-layout container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left">
+      <div class="sidebar-brand">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Aura</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="/index.html" class="nav-link" id="nav-home">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <a href="/index.html?search=true" class="nav-link" id="nav-search">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+          <span class="nav-label">Search</span>
+        </a>
+
+        <a href="/index.html?explore=true" class="nav-link" id="nav-explore">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></span>
+          <span class="nav-label">Explore</span>
+        </a>
+        
+        <a href="/index.html?saved=true" class="nav-link" id="nav-saved">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></span>
+          <span class="nav-label">Saved</span>
+        </a>
+
+        <a href="/index.html?chat=true" class="nav-link" id="nav-chat">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+          <span class="nav-label">Messages</span>
+          <span class="notification-badge badge pulse hidden" id="chat-badge">0</span>
+        </a>
+
+        <a href="/notifications.html" class="nav-link" id="nav-notifications">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span>
+          <span class="nav-label">Notifications</span>
+          <span class="notification-badge badge pulse hidden" id="notifications-badge">0</span>
+        </a>
+
+        <a href="/index.html?create=true" class="nav-link" id="nav-create-btn">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" style="stroke-width: 2.5px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span>
+          <span class="nav-label">Create</span>
+        </a>
+
+        <a href="/profile.html" class="nav-link active" id="sidebar-profile-link">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+          <span class="nav-label">Profile</span>
+        </a>
+
+        <!-- Admin Panel Link -->
+        <a href="/admin.html" class="nav-link hidden" id="nav-admin" style="border-left: 3px solid var(--color-danger); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" style="stroke: var(--color-danger);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+          <span class="nav-label" style="color: var(--color-danger);">Admin Control</span>
+        </a>
+        
+        <button id="logout-btn" class="nav-link logout-btn" style="margin-top: auto;">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></span>
+          <span class="nav-label">Log Out</span>
+        </button>
+      </nav>
+
+      <!-- Logged-in user quick card -->
+      <div class="user-quick-card" id="user-quick-card">
+        <div class="avatar-circle" id="sidebar-avatar">U</div>
+        <div class="user-quick-info">
+          <span class="user-fullname" id="sidebar-username">Username</span>
+          <span class="user-handle" id="sidebar-handle">@username</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Content -->
+    <main class="feed-main" style="max-width: 800px; padding-top: 2rem;">
+      <!-- Profile Info Card -->
+      <div class="profile-header-card">
+        <div class="profile-info-section">
+          <div class="profile-avatar-wrapper">
+            <div class="avatar-circle lg" id="profile-avatar">U</div>
+          </div>
+          
+          <div class="profile-meta">
+            <div class="profile-name-row">
+              <h2 class="profile-name" id="profile-display-name">Display Name</h2>
+              <div id="profile-action-btn-container" style="display:flex; gap:0.5rem; align-items:center;">
+                <!-- Edit Profile or Follow loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="profile-stats-grid">
+              <div class="stat-card">
+                <span class="stat-number" id="stats-posts">0</span>
+                <span class="stat-label">Posts</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="stats-followers">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="stats-following">0</span>
+                <span class="stat-label">Following</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="stats-likes">0</span>
+                <span class="stat-label">Likes</span>
+              </div>
+            </div>
+            
+            <div class="profile-realname-row">
+              <span class="profile-realname" id="profile-handle">@username</span>
+              <p class="profile-bio" id="profile-bio">No bio available yet.</p>
+            </div>
+
+            <div class="profile-details-grid" id="profile-details-grid">
+              <!-- Location and Website loaded dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Post Grid Tabs Header -->
+      <div class="profile-tabs-header">
+        <button class="profile-tab-btn active" id="tab-posts-btn">
+          <span>Posts</span>
+        </button>
+        <button class="profile-tab-btn" id="tab-saved-btn">
+          <span>Saved</span>
+        </button>
+      </div>
+      
+      <!-- 3-Column Square Image Grid -->
+      <div id="profile-posts-grid" class="profile-posts-grid">
+        <!-- Grid posts loaded dynamically -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Detailed Post Modal (Instagram-style 2-pane modal) -->
+  <div id="detail-post-modal" class="modal hidden">
+    <div class="detail-post-modal-content">
+      <div class="detail-post-media-pane" id="detail-modal-media-pane">
+        <!-- Image placeholder loaded dynamically -->
+      </div>
+      <div class="detail-post-info-pane">
+        <div class="detail-post-header">
+          <div class="avatar-circle sm" id="detail-modal-header-avatar">U</div>
+          <span class="detail-post-header-name" id="detail-modal-header-username">username</span>
+          <span class="detail-post-close-btn" id="close-detail-modal-btn">×</span>
+        </div>
+        
+        <div class="detail-post-comments-log" id="detail-modal-comments-log">
+          <!-- Chronological comments list loaded dynamically -->
+        </div>
+        
+        <div class="detail-post-footer">
+          <div class="detail-post-caption">
+            <span class="detail-post-caption-author" id="detail-modal-caption-author">username</span>
+            <span id="detail-modal-caption-text">caption text content</span>
+            <span class="detail-comment-time" id="detail-modal-post-time" style="margin-top:0.35rem; display:block;">Just now</span>
+          </div>
+          <div class="detail-post-actions-row">
+            <button class="action-btn" id="detail-modal-like-btn" title="Like">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <button class="action-btn" id="detail-modal-bookmark-btn" title="Save">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            </button>
+            <button class="action-btn" id="detail-modal-report-btn" title="Report">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+            </button>
+            <button class="action-btn" id="detail-modal-delete-btn" style="margin-left:auto; display:none;" title="Delete">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="detail-post-likes-label" id="detail-modal-likes-count">0 likes</div>
+          
+          <form class="detail-post-input-form" id="detail-modal-comment-form">
+            <input type="text" id="detail-modal-comment-input" placeholder="Add a comment..." required>
+            <button type="submit" class="detail-post-submit-btn">Post</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="close-modal-btn" id="close-modal-btn">×</button>
+      </div>
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label for="edit-display-name">Display Name</label>
+          <input type="text" id="edit-display-name" placeholder="John Doe">
+        </div>
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="edit-bio">Bio</label>
+          <textarea id="edit-bio" rows="3" placeholder="Tell the world about yourself..."></textarea>
+        </div>
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="edit-avatar">Avatar URL</label>
+          <input type="url" id="edit-avatar" placeholder="https://example.com/avatar.jpg">
+        </div>
+        
+        <!-- Local Avatar Image File Upload -->
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="edit-avatar-file-input" class="btn btn-secondary btn-sm" style="width: fit-content; border-radius: 20px;">Upload Local Avatar Image</label>
+          <input type="file" id="edit-avatar-file-input" accept="image/jpeg,image/jpg,image/png,image/webp" style="display:none;">
+          <div id="avatar-upload-preview-container" class="image-upload-preview-container hidden" style="margin-left: 0; margin-top: 0.5rem;">
+            <img id="avatar-upload-preview" class="image-upload-preview" src="" style="width:55px; height:55px; border-radius:50%; object-fit:cover;">
+            <span id="remove-avatar-upload-btn" class="remove-upload-btn">&times;</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="edit-location">Location</label>
+          <input type="text" id="edit-location" placeholder="New York, NY">
+        </div>
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="edit-website">Website</label>
+          <input type="url" id="edit-website" placeholder="https://example.com">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3>Report Content</h3>
+        <button class="close-modal-btn" id="close-report-modal-btn">×</button>
+      </div>
+      <form id="report-form">
+        <input type="hidden" id="report-post-id" value="">
+        <input type="hidden" id="report-user-id" value="">
+        <div class="form-group">
+          <label for="report-reason">Reason for Reporting</label>
+          <textarea id="report-reason" rows="4" placeholder="Describe why you are flagging this content..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-report-btn">Cancel</button>
+          <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <a href="/index.html" class="mobile-nav-link" id="mobile-home-btn">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    </a>
+    <a href="/index.html?search=true" class="mobile-nav-link" id="mobile-search-btn">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </a>
+    <a href="/index.html?create=true" class="mobile-nav-link" id="mobile-create-btn">
+      <svg class="icon" viewBox="0 0 24 24" style="stroke-width: 2.5px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+    </a>
+    <a href="/notifications.html" class="mobile-nav-link" id="mobile-notifications-link" style="position: relative;">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <span class="notification-badge badge pulse hidden" id="mobile-notifications-badge">0</span>
+    </a>
+    <a href="/profile.html" class="mobile-nav-link active" id="mobile-profile-link">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+  </nav>
+
+  <script src="/js/api.js?v=2"></script>
+  <script src="/js/profile.js?v=2"></script>
+</body>
+</html>

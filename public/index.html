@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed | Aura Social</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Apply theme immediately to prevent flashing
+    (function() {
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      if (savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Top Navbar for Mobile -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Aura</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <!-- Mobile Theme Toggle -->
+        <button id="mobile-theme-toggle" class="theme-toggle-btn" title="Toggle Theme">☀️</button>
+        <button id="mobile-logout-btn-top" class="theme-toggle-btn" title="Log Out">🚪</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout Container -->
+  <div class="app-layout container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left">
+      <div class="sidebar-brand">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Aura</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="/index.html" class="nav-link active" id="nav-home">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <a href="#" class="nav-link" id="nav-search">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+          <span class="nav-label">Search</span>
+        </a>
+
+        <a href="#" class="nav-link" id="nav-explore">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></span>
+          <span class="nav-label">Explore</span>
+        </a>
+        
+        <a href="#" class="nav-link" id="nav-saved">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></span>
+          <span class="nav-label">Saved</span>
+        </a>
+
+        <a href="#" class="nav-link" id="nav-chat">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+          <span class="nav-label">Messages</span>
+          <span class="notification-badge badge pulse hidden" id="chat-badge">0</span>
+        </a>
+
+        <a href="/notifications.html" class="nav-link" id="nav-notifications">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span>
+          <span class="nav-label">Notifications</span>
+          <span class="notification-badge badge pulse hidden" id="notifications-badge">0</span>
+        </a>
+
+        <a href="#" class="nav-link" id="nav-create-btn">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" style="stroke-width: 2.5px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span>
+          <span class="nav-label">Create</span>
+        </a>
+
+        <a href="/profile.html" class="nav-link" id="sidebar-profile-link">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+          <span class="nav-label">Profile</span>
+        </a>
+
+        <!-- Admin Panel Link -->
+        <a href="/admin.html" class="nav-link hidden" id="nav-admin" style="border-left: 3px solid var(--color-danger); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" style="stroke: var(--color-danger);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+          <span class="nav-label" style="color: var(--color-danger);">Admin Control</span>
+        </a>
+        
+        <button id="logout-btn" class="nav-link logout-btn" style="margin-top: auto;">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></span>
+          <span class="nav-label">Log Out</span>
+        </button>
+      </nav>
+
+      <!-- Logged-in user quick card -->
+      <div class="user-quick-card" id="user-quick-card">
+        <div class="avatar-circle" id="sidebar-avatar">U</div>
+        <div class="user-quick-info">
+          <span class="user-fullname" id="sidebar-username">Username</span>
+          <span class="user-handle" id="sidebar-handle">@username</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Content -->
+    <main class="feed-main">
+      <!-- Horizontal Stories Row -->
+      <div class="stories-container" id="stories-container">
+        <!-- Story items loaded dynamically -->
+      </div>
+
+      <!-- Feed Container Header -->
+      <div class="feed-header">
+        <h2 id="feed-title">Home Feed</h2>
+        <div class="header-actions">
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" class="search-input" placeholder="Search posts or users...">
+          </div>
+          <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">☀️</button>
+        </div>
+      </div>
+      
+      <!-- Feed Posts list -->
+      <div id="posts-container" class="posts-container">
+        <!-- Loader Skeletons -->
+        <div class="card post-card skeleton" style="height: 180px;"></div>
+        <div class="card post-card skeleton" style="height: 240px; margin-top: 1rem;"></div>
+      </div>
+
+      <!-- Chat Inbox container -->
+      <div id="chat-feed-container" class="hidden">
+        <!-- Message UI loaded dynamically -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Post Modal (Instagram-style 2-pane modal) -->
+  <div id="create-post-modal" class="modal hidden">
+    <div class="create-post-modal-content card">
+      <div class="create-post-image-pane">
+        <h3 id="select-photo-title">Select Photo</h3>
+        <p id="select-photo-desc" style="color:var(--color-text-muted); font-size:0.75rem; text-align:center; margin-bottom:1rem;">Upload local image or paste a URL</p>
+        
+        <img id="create-modal-preview" class="hidden" src="" style="max-width:100%; max-height:80%; object-fit:contain;">
+        
+        <div id="create-modal-uploader-ui" style="display:flex; flex-direction:column; align-items:center; gap:0.5rem;">
+          <label for="create-modal-file-input" class="btn btn-primary btn-sm" style="border-radius:20px;">Select from computer</label>
+          <input type="file" id="create-modal-file-input" accept="image/jpeg,image/jpg,image/png,image/webp" style="display:none;">
+        </div>
+        <span id="create-modal-remove-preview" class="remove-upload-btn hidden">&times;</span>
+      </div>
+      <div class="create-post-details-pane">
+        <div class="create-post-pane-header">
+          <h3>Create New Post</h3>
+          <button class="close-modal-btn" id="close-create-modal-btn">×</button>
+        </div>
+        <textarea id="create-modal-caption" class="create-post-caption-input" placeholder="Write a caption..."></textarea>
+        <div class="create-post-url-container">
+          <span>🔗</span>
+          <input type="url" id="create-modal-url" placeholder="Or paste image URL...">
+        </div>
+        <button id="create-modal-submit-btn" class="btn btn-primary" style="width:100%; border-radius:20px;">Share</button>
+        <button id="create-modal-cancel-btn" class="btn btn-secondary" style="width:100%; border-radius:20px; margin-top:0.5rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Viewer Modal -->
+  <div id="story-modal" class="modal hidden">
+    <div class="modal-content card" style="max-width:380px; text-align:center; padding:2rem;">
+      <div class="modal-header" style="justify-content:flex-end; border-bottom:none; padding:0;">
+        <button class="close-modal-btn" id="close-story-modal-btn">×</button>
+      </div>
+      <div class="avatar-circle lg" id="story-modal-avatar" style="margin: 0 auto 1rem auto; width:90px; height:90px;">U</div>
+      <h2 id="story-modal-name" style="font-size:1.25rem;">Display Name</h2>
+      <p id="story-modal-handle" style="color:var(--color-text-muted); font-size:0.85rem; margin-bottom:1rem;">@username</p>
+      <p id="story-modal-bio" style="font-size:0.9rem; margin-bottom:1.5rem;">User bio text...</p>
+      <a href="#" id="story-modal-profile-link" class="btn btn-primary" style="width:100%; border-radius:20px;">View Full Profile</a>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal -->
+  <div id="edit-post-modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3>Edit Post</h3>
+        <button class="close-modal-btn" id="close-edit-post-btn">×</button>
+      </div>
+      <form id="edit-post-form">
+        <div class="form-group">
+          <label for="edit-post-textarea">Content</label>
+          <textarea id="edit-post-textarea" rows="4" placeholder="Update your thoughts..." required></textarea>
+        </div>
+        <div id="edit-image-upload-preview-container" class="image-upload-preview-container hidden">
+          <img id="edit-image-upload-preview" class="image-upload-preview" src="">
+          <span id="edit-remove-upload-btn" class="remove-upload-btn">&times;</span>
+        </div>
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="edit-post-image-url">Image URL</label>
+          <input type="url" id="edit-post-image-url" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="form-group" style="margin-top: 0.5rem;">
+          <label for="edit-post-file-input" class="btn btn-secondary btn-sm" style="width: fit-content; border-radius: 20px;">Upload Local Image Instead</label>
+          <input type="file" id="edit-post-file-input" accept="image/jpeg,image/jpg,image/png,image/webp" style="display:none;">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-edit-post-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3>Report Content</h3>
+        <button class="close-modal-btn" id="close-report-modal-btn">×</button>
+      </div>
+      <form id="report-form">
+        <input type="hidden" id="report-post-id" value="">
+        <input type="hidden" id="report-user-id" value="">
+        <div class="form-group">
+          <label for="report-reason">Reason for Reporting</label>
+          <textarea id="report-reason" rows="4" placeholder="Describe why you are flagging this content..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-report-btn">Cancel</button>
+          <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <a href="/index.html" class="mobile-nav-link active" id="mobile-home-btn">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    </a>
+    <a href="#" class="mobile-nav-link" id="mobile-search-btn">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </a>
+    <a href="#" class="mobile-nav-link" id="mobile-create-btn">
+      <svg class="icon" viewBox="0 0 24 24" style="stroke-width: 2.5px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+    </a>
+    <a href="/notifications.html" class="mobile-nav-link" id="mobile-notifications-link" style="position: relative;">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <span class="notification-badge badge pulse hidden" id="mobile-notifications-badge">0</span>
+    </a>
+    <a href="/profile.html" class="mobile-nav-link" id="mobile-profile-link">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+  </nav>
+
+  <script src="/js/api.js?v=2"></script>
+  <script src="/js/feed.js?v=2"></script>
+</body>
+</html>
